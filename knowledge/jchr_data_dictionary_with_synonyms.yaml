@@ -1,0 +1,182 @@
+report: Job Cost History Report (JCHR)
+fields:
+- field: division_or_code
+  label_variants:
+  - Division
+  - Cost Code
+  type: string
+  source_report: Job Cost History Report (JCHR)
+  definition: Division header or cost code identifier for the row/section.
+  calculation: null
+  notes: ''
+- field: category
+  label_variants:
+  - Material
+  - Labor
+  - Lab Burden
+  - Subcontracts
+  - Total
+  type: string
+  source_report: Job Cost History Report (JCHR)
+  definition: Cost category for the row within a code or division.
+  calculation: null
+  notes: Totals roll up the categories.
+- field: man_hours
+  label_variants:
+  - Man hours
+  type: number
+  source_report: Job Cost History Report (JCHR)
+  definition: Hours posted in period or to date, depending on row context.
+  calculation: null
+  notes: Often blank for material/subcontract rows.
+- field: variance
+  label_variants:
+  - Variance
+  type: currency
+  source_report: Job Cost History Report (JCHR)
+  definition: Variance for the row or total; report-specific definition.
+  calculation: null
+  notes: Appears adjacent to Difference; treat with caution.
+- field: difference
+  label_variants:
+  - Difference
+  type: currency
+  source_report: Job Cost History Report (JCHR)
+  definition: Often Budget minus Cost to Date (or similar).
+  calculation: budget - cost_to_date (typical)
+  notes: Confirm in reconciliation; sign conventions vary.
+- field: budget
+  label_variants:
+  - Budget
+  type: currency
+  source_report: Job Cost History Report (JCHR)
+  definition: Budget amount for the cost code/division/category.
+  calculation: null
+  notes: ''
+- field: cost_to_date
+  label_variants:
+  - Cost to Date
+  type: currency
+  source_report: Job Cost History Report (JCHR)
+  definition: Cumulative job-to-date costs for the row/category.
+  calculation: null
+  notes: Should align to ERP Job to Date Costs at code rollup.
+- field: current_cost
+  label_variants:
+  - Current Cost
+  type: currency
+  source_report: Job Cost History Report (JCHR)
+  definition: Costs posted in the current period (this run).
+  calculation: null
+  notes: ''
+- field: previous_cost
+  label_variants:
+  - Previous Cost
+  type: currency
+  source_report: Job Cost History Report (JCHR)
+  definition: Costs posted through the prior period.
+  calculation: null
+  notes: ''
+- field: percent_of_budget
+  label_variants:
+  - '% (implicit in line, e.g., ''59.52%'')'
+  type: percentage
+  source_report: Job Cost History Report (JCHR)
+  definition: Percent of Budget consumed (Cost to Date ÷ Budget).
+  calculation: cost_to_date / budget
+  notes: Displayed inline at end of JCHR lines.
+- field: transaction_detail_columns
+  label_variants:
+  - SRC
+  - Vendor
+  - Cat
+  - Date
+  - Order
+  - Invoice
+  - Check
+  - Vendor/Description
+  - Charge
+  - Units
+  - Rate
+  type: mixed
+  source_report: Job Cost History Report (JCHR)
+  definition: Detail columns for individual postings supporting the summary lines.
+  calculation: null
+  notes: Present on some codes before the summary line.
+synonyms:
+  division_or_code:
+  - Division
+  - Cost Code
+  - Code
+  - WBS
+  - Cost Code Header
+  category:
+  - Material
+  - Labor
+  - Lab Burden
+  - Subcontracts
+  - Total
+  - Category
+  - Type
+  man_hours:
+  - Man hours
+  - MH
+  - Hours
+  variance:
+  - Variance
+  - Var
+  - Over/Under
+  - Delta
+  difference:
+  - Difference
+  - Diff
+  budget:
+  - Budget
+  - Original Budget
+  - Revised Budget
+  - Budget Amount
+  cost_to_date:
+  - Cost to Date
+  - JTD Cost
+  - Job to Date
+  - Cumulative Cost
+  - Actual Cost to Date
+  - AC (to date)
+  current_cost:
+  - Current Cost
+  - This Period
+  - Current Period
+  - Current
+  previous_cost:
+  - Previous Cost
+  - Prior Period
+  - Through Previous
+  percent_of_budget:
+  - '% (implicit in line, e.g., ''59.52%'')'
+  - Percent of Budget
+  - '% of Budget'
+  - '%'
+  - '% Used'
+  - Percent Used
+  transaction_detail_columns:
+  - SRC
+  - Vendor
+  - Cat
+  - Date
+  - Order
+  - Invoice
+  - Check
+  - Vendor/Description
+  - Charge
+  - Units
+  - Rate
+  - Source
+  - Supplier
+  - Category
+  - PO
+  - Bill
+  - Payment
+  - Description
+  - Amount
+  - Qty
+  - Unit Price

@@ -1,0 +1,21 @@
+2025-08-12 16:06:41 [INFO] hb-packager 0.1.0
+2025-08-12 16:06:41 [INFO] Discovered inputs: {'forecast': 1, 'budget_pdf': 0, 'jchr_pdf': 0, 'others': 0}
+2025-08-12 16:06:41 [INFO] Normalized forecast rows: 2
+2025-08-12 16:06:41 [INFO] Normalized budget rows: 0
+2025-08-12 16:06:41 [INFO] Normalized JCHR rows: 0
+2025-08-12 16:06:41 [INFO] Wrote outputs: {'forecast_normalized_csv': '/Users/bobbyfetting/Projects/hb-packager/_o/forecast_normalized.csv', 'budget_normalized_csv': '/Users/bobbyfetting/Projects/hb-packager/_o/budget_normalized.csv', 'jchr_normalized_csv': '/Users/bobbyfetting/Projects/hb-packager/_o/jchr_normalized.csv', 'master_cost_codes_csv': '/Users/bobbyfetting/Projects/hb-packager/_o/master_cost_codes.csv', 'manifest_json': '/Users/bobbyfetting/Projects/hb-packager/_o/manifest.json'}
+2025-08-12 16:06:41 [INFO] Wrote outputs to /Users/bobbyfetting/Projects/hb-packager/_o
+2025-08-12 16:07:54 [INFO] hb-packager 0.1.0
+2025-08-12 16:07:54 [INFO] Discovered inputs: {'forecast': 1, 'budget_pdf': 0, 'jchr_pdf': 0, 'xer': 0, 'others': 0}
+2025-08-12 16:07:54 [INFO] Normalized forecast rows: 2
+2025-08-12 16:07:54 [INFO] Normalized budget rows: 0
+2025-08-12 16:07:54 [INFO] Normalized JCHR rows: 0
+2025-08-12 16:07:54 [INFO] Wrote outputs: {'forecast_normalized_csv': '/Users/bobbyfetting/Projects/hb-packager/_o/forecast_normalized.csv', 'budget_normalized_csv': '/Users/bobbyfetting/Projects/hb-packager/_o/budget_normalized.csv', 'jchr_normalized_csv': '/Users/bobbyfetting/Projects/hb-packager/_o/jchr_normalized.csv', 'master_cost_codes_csv': '/Users/bobbyfetting/Projects/hb-packager/_o/master_cost_codes.csv', 'manifest_json': '/Users/bobbyfetting/Projects/hb-packager/_o/manifest.json'}
+2025-08-12 16:07:54 [INFO] Wrote outputs to /Users/bobbyfetting/Projects/hb-packager/_o
+2025-08-12 16:09:14 [INFO] hb-packager 0.1.0
+2025-08-12 16:09:14 [INFO] Discovered inputs: {'forecast': 1, 'budget_pdf': 0, 'jchr_pdf': 0, 'xer': 0, 'others': 0}
+2025-08-12 16:09:14 [INFO] Normalized forecast rows: 2
+2025-08-12 16:09:14 [INFO] Normalized budget rows: 0
+2025-08-12 16:09:14 [INFO] Normalized JCHR rows: 0
+2025-08-12 16:09:14 [INFO] Wrote outputs: {'forecast_normalized_csv': '/Users/bobbyfetting/Projects/hb-packager/_o/forecast_normalized.csv', 'budget_normalized_csv': '/Users/bobbyfetting/Projects/hb-packager/_o/budget_normalized.csv', 'jchr_normalized_csv': '/Users/bobbyfetting/Projects/hb-packager/_o/jchr_normalized.csv', 'master_cost_codes_csv': '/Users/bobbyfetting/Projects/hb-packager/_o/master_cost_codes.csv', 'manifest_json': '/Users/bobbyfetting/Projects/hb-packager/_o/manifest.json'}
+2025-08-12 16:09:14 [INFO] Wrote outputs to /Users/bobbyfetting/Projects/hb-packager/_o

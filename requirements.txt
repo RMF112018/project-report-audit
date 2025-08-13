@@ -1,0 +1,20 @@
+pandas
+openpyxl
+pdfplumber
+PyYAML
+python-dateutil
+rapidfuzz
+chardet
+pydantic
+streamlit
+altair
+pyinstaller
+dmgbuild
+
+
+networkx
+scipy
+tqdm
+matplotlib
+# optional, used if available for Monte Carlo (fallback exists if absent)
+chaospy

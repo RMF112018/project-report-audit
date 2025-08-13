@@ -1,0 +1,201 @@
+!!python/object/apply:collections.OrderedDict
+- - - canonical_fields
+    - !!python/object/apply:collections.OrderedDict
+      - - - cost_code
+          - description: Accounting cost code identifier (pattern NN-NN-NNN).
+            variants:
+            - label: NN-NN-NNN (pattern)
+              source: pattern
+            examples:
+            - label: 10-01-025
+              source: GC GR Forecast July.csv
+            - label: 10-01-100
+              source: GC GR Forecast July.csv
+            - label: 10-01-302
+              source: GC GR Forecast July.csv
+            - label: 10-01-308
+              source: GC GR Forecast July.csv
+            - label: 10-01-310
+              source: GC GR Forecast July.csv
+            - label: 10-01-308 LAB
+              source: GC GR Forecast July.csv
+            - label: 10-01-315 LAB
+              source: GC GR Forecast July.csv
+            - label: 10-01-311
+              source: GC GR Forecast July.csv
+            - label: 10-01-312
+              source: GC GR Forecast July.csv
+            - label: 10-01-314
+              source: GC GR Forecast July.csv
+        - - description
+          - description: Scope description / division label for the row.
+            variants:
+            - label: Division (per GMP Estimate)
+              source: Tropical World - Billing  Forecast July.csv
+        - - budget_projected
+          - description: Budget or projected planning column (non-actual).
+            variants:
+            - label: GMP Est. Summary
+              source: Tropical World - Billing  Forecast July.csv
+            - label: Budget
+              source: GC GR Forecast July.csv
+            - label: Projected  Budget
+              source: GC GR Forecast July.csv
+            - label: Projected Budget
+              source: GC GR Forecast July.csv
+        - - period_plan
+          - description: Time-phased plan columns by month (no 'Actual').
+            variants:
+            - label: 24-Oct
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 24-Nov
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 24-Dec
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 25-Jan
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 25-Feb
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 25-Mar
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 25-Apr
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 25-May
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 25-Jun
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 25-Jul
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 25-Aug
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 25-Sep
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 25-Oct
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 25-Nov
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 25-Dec
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 26-Jan
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 26-Feb
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 26-Mar
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 26-Apr
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 26-May
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 26-Jun
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 26-Jul
+              source: Tropical World - Billing  Forecast July.csv
+            - label: Oct-24
+              source: GC GR Forecast July.csv
+            - label: Nov-24
+              source: GC GR Forecast July.csv
+            - label: Dec-24
+              source: GC GR Forecast July.csv
+            - label: Jan-25
+              source: GC GR Forecast July.csv
+            - label: Feb-25
+              source: GC GR Forecast July.csv
+            - label: Mar-25
+              source: GC GR Forecast July.csv
+            - label: Apr-25
+              source: GC GR Forecast July.csv
+            - label: May-25
+              source: GC GR Forecast July.csv
+            - label: Jun-25
+              source: GC GR Forecast July.csv
+            - label: Jul-25
+              source: GC GR Forecast July.csv
+            - label: Aug-25
+              source: GC GR Forecast July.csv
+            - label: Sep-25
+              source: GC GR Forecast July.csv
+            - label: Oct-25
+              source: GC GR Forecast July.csv
+            - label: Nov-25
+              source: GC GR Forecast July.csv
+            - label: Dec-25
+              source: GC GR Forecast July.csv
+            - label: Jan-26
+              source: GC GR Forecast July.csv
+            - label: Feb-26
+              source: GC GR Forecast July.csv
+            - label: Mar-26
+              source: GC GR Forecast July.csv
+            - label: Apr-26
+              source: GC GR Forecast July.csv
+            - label: May-26
+              source: GC GR Forecast July.csv
+            - label: Jun-26
+              source: GC GR Forecast July.csv
+            - label: Jul-26
+              source: GC GR Forecast July.csv
+        - - period_actual
+          - description: Time-phased actual columns by month (includes 'Actual').
+            variants:
+            - label: 24-Dec Actual
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 25-Jan Actual
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 25-Feb-Actual
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 25-Mar-Actual
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 25-Apr-Actual
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 25-May-Actual
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 25-Jun-Actual
+              source: Tropical World - Billing  Forecast July.csv
+            - label: 25-Jul-Actual
+              source: Tropical World - Billing  Forecast July.csv
+        - - actual_column
+          - description: Standalone Actual column where present.
+            variants:
+            - label: Actual
+              source: GC GR Forecast July.csv
+        - - totals
+          - description: Totals and adjustments columns.
+            variants:
+            - label: Grand Total
+              source: Tropical World - Billing  Forecast July.csv
+            - label: Contingency
+              source: GC GR Forecast July.csv
+            - label: Total
+              source: GC GR Forecast July.csv
+            - label: Over/Under
+              source: GC GR Forecast July.csv
+        - - project_meta
+          - description: Project/worksheet metadata tokens.
+            variants:
+            - label: 'Project Duration(Months):'
+              source: GC GR Forecast July.csv
+            - label: 'Project Beginning Month:'
+              source: GC GR Forecast July.csv
+            - label: Project Exec
+              source: GC GR Forecast July.csv
+            - label: Project Coordinator (Milan/Betty Jo)
+              source: GC GR Forecast July.csv
+            - label: Project Coordinator
+              source: GC GR Forecast July.csv
+            - label: Project Manager 2 (Andrew)
+              source: GC GR Forecast July.csv
+            - label: Project Manager 2
+              source: GC GR Forecast July.csv
+            - label: Added costs for Kat Sabac time for duration of project.
+              source: GC GR Forecast July.csv
+        - - notes
+          - description: Inline notes/instructions found in the sheet.
+            variants:
+            - label: GENERAL CONDITIONS/LABOR WORKSHEET
+              source: GC GR Forecast July.csv
+            - label: General Conditions/Labor Worksheet
+              source: GC GR Forecast July.csv
+            - label: Attachment A
+              source: GC GR Forecast July.csv
+            - label: 'Bold: Actual; Non Bold: Projected'
+              source: GC GR Forecast July.csv

@@ -1,0 +1,7 @@
+logic_density_min: 1.2           # average links per task should be >= this value
+open_ends_max_ratio: 0.05        # sum(starts with no predecessors + finishes with no successors) / tasks
+dangling_max_ratio: 0.05         # tasks with either no predecessors or no successors / tasks
+isolates_max_ratio: 0.01         # tasks with neither predecessors nor successors / tasks
+must_be_acyclic: true            # schedule should be a DAG (no cycles)
+
+

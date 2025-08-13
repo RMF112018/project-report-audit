@@ -1,0 +1,32 @@
+{
+  "project_id": null,
+  "period": null,
+  "run_started_at": "2025-08-12T20:32:07Z",
+  "run_finished_at": "2025-08-12T20:32:07Z",
+  "version": "0.1.0",
+  "inputs_discovered": {
+    "forecast": [],
+    "budget_pdf": [],
+    "jchr_pdf": [],
+    "xer": [],
+    "others": []
+  },
+  "knowledge_loaded": [],
+  "warnings": [],
+  "files_seen": {
+    "forecast": [],
+    "budget_pdf": [],
+    "jchr_pdf": [],
+    "xer": [],
+    "others": []
+  },
+  "header_maps": {},
+  "coverage": {
+    "forecasts": {},
+    "crosswalk": {
+      "forecast": 0.0,
+      "budget": 0.0,
+      "jchr": 0.0
+    }
+  }
+}

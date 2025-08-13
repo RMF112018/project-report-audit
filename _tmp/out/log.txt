@@ -1,0 +1,5 @@
+2025-08-12 15:42:50 [INFO] hb-packager 0.1.0
+2025-08-12 15:42:50 [INFO] Discovered inputs: {'forecast': 1, 'budget_pdf': 0, 'jchr_pdf': 0, 'others': 0}
+2025-08-12 15:42:50 [INFO] Loaded knowledge: 1 YAML file(s)
+2025-08-12 15:42:50 [INFO] Normalized forecast rows: 2
+2025-08-12 15:42:50 [INFO] Wrote outputs to /Users/bobbyfetting/Projects/hb-packager/_tmp/out

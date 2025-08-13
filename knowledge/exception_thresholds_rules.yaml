@@ -1,0 +1,150 @@
+policy_name: HB Intel – Exception Thresholds & Rules
+version: 1.0.0
+updated: '2025-08-12'
+defaults:
+  percent_threshold: 0.01
+  dollar_threshold: 5000.0
+  rounding_tolerance: 1.0
+  currency: USD
+risk_ratio_fl:
+  default: 1.0
+  bounds:
+  - 0.9
+  - 1.25
+  escalation:
+    warn_if_outside_bounds: true
+    error_if_missing: false
+reconciliation_rules:
+- metric: revised_budget
+  compare:
+  - budget
+  - forecast
+  threshold:
+    percent: 0.01
+    dollars: 5000
+  severity: warn
+  notes: Budget Revised mismatch between Budget report and Forecast file.
+- metric: original_budget
+  compare:
+  - budget
+  - forecast
+  threshold:
+    percent: 0.005
+    dollars: 1000
+  severity: info
+  notes: Original budget should rarely change.
+- metric: approved_cos
+  compare:
+  - budget
+  - forecast
+  threshold:
+    percent: 0.01
+    dollars: 2500
+  severity: warn
+- metric: actuals_to_date
+  compare:
+  - forecast
+  - jchr
+  threshold:
+    percent: 0.01
+    dollars: 5000
+  severity: error
+  notes: AC source of truth is JCHR.
+- metric: committed_to_date
+  compare:
+  - forecast
+  - jchr
+  threshold:
+    percent: 0.02
+    dollars: 10000
+  severity: warn
+- metric: open_commitments
+  compare:
+  - forecast
+  - jchr
+  threshold:
+    percent: 0.02
+    dollars: 10000
+  severity: warn
+- metric: pending_co_exposure
+  compare:
+  - forecast
+  - budget
+  threshold:
+    percent: 0.02
+    dollars: 10000
+  severity: warn
+  notes: Pending budget changes vs pending CO exposure.
+- metric: eac_total_cost
+  compare:
+  - forecast
+  - evm
+  threshold:
+    percent: 0.03
+    dollars: 25000
+  severity: warn
+  notes: Forecast EAC vs EVA-derived EAC.
+evm_rules:
+  bands:
+    green:
+      CPI_min: 0.98
+      SPI_min: 0.98
+    yellow:
+      lower: 0.92
+      upper: 0.98
+    red:
+      max: 0.92
+  hard_errors:
+  - condition: EAC < AC
+    message: EAC cannot be less than Actual Cost to date.
+  - condition: EV > BAC
+    message: Earned Value may not exceed BAC.
+  - condition: PV > BAC
+    message: Planned Value may not exceed BAC.
+  sanity_limits:
+    tcpi_min_reasonable: 0.8
+    tcpi_max_reasonable: 1.2
+  eac_selection:
+    rules:
+    - when: '|CPI-1| <= 0.05 and |SPI-1| <= 0.05'
+      use: EAC_B
+    - when: CPI < 0.95 and SPI < 0.95
+      use: EAC_C
+    - when: SPI >= 0.98 and CPI < 0.98
+      use: EAC_A
+    always_display_all_methods: true
+mapping_rules:
+  minimum_coverage_percent: 0.95
+  allow_unmapped_below_dollars: 1000
+  on_unmapped:
+    severity: warn
+    message: Unmapped cost detected; roll up to WBS and flag.
+schedule_rules:
+  baseline_required: true
+  pv_approximation_allowed: true
+  pv_approximation_message: Baseline Not Available—PV Approximated
+  data_date_max_age_days: 10
+month_over_month:
+  eac_change:
+    percent: 0.05
+    dollars: 25000
+    severity: warn
+  ac_jump_without_ev:
+    percent: 0.1
+    severity: warn
+    notes: Big Actuals jump with little/no EV progress.
+  forecast_drop_below_actuals:
+    trigger: true
+    severity: error
+escalation:
+  warn_to_error_if:
+    percent: 0.05
+    dollars: 100000
+  error_to_critical_if:
+    percent: 0.1
+    dollars: 250000
+overrides: []
+output:
+  show_only_exceptions: false
+  include_sources: true
+  sort_by: absolute_variance_desc

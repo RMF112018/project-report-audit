@@ -1,0 +1,3 @@
+([('HB Packager',
+   '/Users/bobbyfetting/Projects/hb-packager/dist/HB Packager',
+   'EXECUTABLE')],)

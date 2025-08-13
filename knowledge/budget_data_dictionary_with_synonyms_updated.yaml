@@ -1,0 +1,252 @@
+report: Procore True Job Cost (Budget)
+fields:
+- field: budget_code
+  label_variants:
+  - Budget Code
+  type: string
+  source_report: Procore True Job Cost (Budget)
+  definition: Cost code (and cost type suffix) identifier for the budget line.
+  calculation: null
+  notes: Examples like 1000.10-01-314.LAB
+- field: description
+  label_variants:
+  - Description
+  type: string
+  source_report: Procore True Job Cost (Budget)
+  definition: Budget line description (division/name plus cost type).
+  calculation: null
+  notes: ''
+- field: original_budget_amount
+  label_variants:
+  - Original Budget Amount
+  - Original Budget
+  type: currency
+  source_report: Procore True Job Cost (Budget)
+  definition: Original baseline budget for the line, prior to approved changes.
+  calculation: null
+  notes: ''
+- field: budget_modifications
+  label_variants:
+  - Budget Modifications
+  type: currency
+  source_report: Procore True Job Cost (Budget)
+  definition: Total budget adjustments not captured as Approved COs (system-specific).
+  calculation: null
+  notes: Sometimes zero if all changes are captured as Approved COs.
+- field: approved_cos
+  label_variants:
+  - Approved COs
+  type: currency
+  source_report: Procore True Job Cost (Budget)
+  definition: Sum of approved change orders affecting the budget line.
+  calculation: null
+  notes: ''
+- field: revised_budget
+  label_variants:
+  - Revised Budget
+  type: currency
+  source_report: Procore True Job Cost (Budget)
+  definition: Original Budget Amount + Budget Modifications + Approved COs.
+  calculation: original_budget_amount + budget_modifications + approved_cos
+  notes: ''
+- field: pending_budget_changes
+  label_variants:
+  - Pending Budget Changes
+  type: currency
+  source_report: Procore True Job Cost (Budget)
+  definition: Unapproved or pending changes expected to affect the budget.
+  calculation: null
+  notes: Often ties to pending COs; not booked in Revised Budget yet.
+- field: projected_budget
+  label_variants:
+  - Projected Budget
+  type: currency
+  source_report: Procore True Job Cost (Budget)
+  definition: Anticipated budget after pending changes.
+  calculation: revised_budget + pending_budget_changes
+  notes: ''
+- field: committed_costs
+  label_variants:
+  - Committed Costs
+  - Committed
+  type: currency
+  source_report: Procore True Job Cost (Budget)
+  definition: Total value of commitments (POs/Subcontracts) against the line.
+  calculation: null
+  notes: ''
+- field: commitment_invoiced
+  label_variants:
+  - Commitment Invoiced
+  - Invoiced (Commitments)
+  type: currency
+  source_report: Procore True Job Cost (Budget)
+  definition: Invoiced-to-date against commitments for this line.
+  calculation: null
+  notes: ''
+- field: erp_direct_costs
+  label_variants:
+  - ERP Direct Costs
+  - Direct Costs
+  type: currency
+  source_report: Procore True Job Cost (Budget)
+  definition: Direct job costs from the ERP that are not via commitments.
+  calculation: null
+  notes: Requires ERP integration.
+- field: erp_job_to_date_costs
+  label_variants:
+  - ERP Job to Date Costs
+  - ERP JTD Costs
+  - Job to Date
+  type: currency
+  source_report: Procore True Job Cost (Budget)
+  definition: Total ERP costs through the report date (includes direct and invoiced
+    commitment costs).
+  calculation: null
+  notes: Exact composition may vary by integration.
+- field: pending_cost_changes
+  label_variants:
+  - Pending Cost Changes
+  type: currency
+  source_report: Procore True Job Cost (Budget)
+  definition: Unapproved or pending cost events expected to post to cost.
+  calculation: null
+  notes: Often corresponds to pending change events.
+- field: projected_costs
+  label_variants:
+  - Projected Costs
+  type: currency
+  source_report: Procore True Job Cost (Budget)
+  definition: Anticipated total cost including JTD and pending cost changes.
+  calculation: erp_job_to_date_costs + pending_cost_changes
+  notes: Definition can vary; treat as a forecasted cost metric.
+- field: estimated_cost_at_completion
+  label_variants:
+  - Estimated Cost at Completion
+  - EAC (Cost)
+  type: currency
+  source_report: Procore True Job Cost (Budget)
+  definition: Estimated total cost when the work/package is complete.
+  calculation: null
+  notes: Sometimes equals Projected Costs depending on configuration.
+- field: risk_ratio_fl
+  label_variants:
+  - Risk Ratio (FL)
+  - Risk Multiplier
+  - Risk Adjustment
+  - Contingency Multiplier
+  type: number
+  source_report: Derived (model)
+  definition: Risk multiplier reflecting current economic and environmental conditions
+    in Florida.
+  calculation: null
+  notes: Default 1.00. Derived by model from market indicators (e.g., construction
+    inflation, labor constraints, hurricane season risk, commodity volatility).
+- field: forecast_to_complete
+  label_variants:
+  - Forecast To Complete
+  - FTC
+  type: currency
+  source_report: Procore True Job Cost (Budget)
+  definition: Remaining cost forecast from report date to completion.
+  calculation: (estimated_cost_at_completion - erp_job_to_date_costs) * risk_ratio_fl
+  notes: FTC adjusted by Florida risk ratio; if risk_ratio_fl is absent, assume 1.00
+    and flag.
+- field: projected_over_under
+  label_variants:
+  - Projected over Under
+  - Projected Over/(Under)
+  type: currency
+  source_report: Procore True Job Cost (Budget)
+  definition: Variance of EAC (or Projected Costs) versus Revised Budget.
+  calculation: estimated_cost_at_completion - revised_budget
+  notes: 'Sign convention: positive = over budget.'
+synonyms:
+  budget_code:
+  - Budget Code
+  - Code
+  - Cost Code
+  - Budget Line
+  description:
+  - Description
+  - Budget Description
+  - Line Description
+  original_budget_amount:
+  - Original Budget Amount
+  - Original Budget
+  - Orig Budget
+  - OB
+  budget_modifications:
+  - Budget Modifications
+  - Budget Adjustments
+  - Transfers
+  - Reallocations
+  approved_cos:
+  - Approved COs
+  - Approved Change Orders
+  - Approved Budget Changes
+  - Approved CO
+  revised_budget:
+  - Revised Budget
+  - Current Budget
+  - Revised
+  pending_budget_changes:
+  - Pending Budget Changes
+  - Pending Budget COs
+  - Unapproved Budget Changes
+  - Pending Budget
+  projected_budget:
+  - Projected Budget
+  - Anticipated Budget
+  committed_costs:
+  - Committed Costs
+  - Committed
+  - Commitments
+  - PO/Subcontract Committed
+  commitment_invoiced:
+  - Commitment Invoiced
+  - Invoiced (Commitments)
+  - Committed Invoiced
+  - Subcontract Invoiced
+  erp_direct_costs:
+  - ERP Direct Costs
+  - Direct Costs
+  - Direct Cost (Non-Commitment)
+  - Non-Commit Direct Costs
+  erp_job_to_date_costs:
+  - ERP Job to Date Costs
+  - ERP JTD Costs
+  - Job to Date
+  - JTD
+  - Cost to Date (ERP)
+  pending_cost_changes:
+  - Pending Cost Changes
+  - Pending Costs
+  - Pending CEs
+  - Pending Change Events
+  projected_costs:
+  - Projected Costs
+  - Anticipated Costs
+  - Projected Total Cost
+  estimated_cost_at_completion:
+  - Estimated Cost at Completion
+  - EAC (Cost)
+  - EAC
+  - Cost EAC
+  - Estimate at Completion
+  forecast_to_complete:
+  - Forecast To Complete
+  - FTC
+  - Remaining Forecast
+  - ETC (Cost)
+  - Estimate to Complete
+  projected_over_under:
+  - Projected over Under
+  - Projected Over/(Under)
+  - Over/Under
+  - Variance (EAC vs Budget)
+  - EAC Variance
+  risk_ratio_fl:
+  - Risk Ratio (FL)
+  - Risk Multiplier
+  - Risk Adjustment
+  - Contingency Multiplier

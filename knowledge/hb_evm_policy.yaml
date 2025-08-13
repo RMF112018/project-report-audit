@@ -1,0 +1,98 @@
+policy_name: HB Intel EVM Policy
+version: 1.0.0
+updated: '2025-08-12'
+scope:
+  applies_to: All active projects with P6 schedules and ERP/Procore job cost data
+  used_by:
+  - HB Forecast Auditor agent
+  - PM
+  - PE
+  - Cost Controls
+sources_of_truth:
+  ac:
+    primary: JCHR (ERP)
+    fallback: XER actuals (flag when used)
+  budget: Budget report (Original + Mods + Approved COs = Revised Budget)
+  pv_ev: XER (baseline + progress)
+  data_date: PROJECT table in XER
+mapping:
+  primary_key: Cost Code (NN-NN-NNN)
+  schedule_link_preference: TASKRSRC.acct_id → Cost Code
+  fallbacks:
+  - Activity UDF mapping
+  - Pattern match in Activity ID/Name
+  - Roll up by WBS and mark Unmapped
+baselines:
+  require_approved_baseline: true
+  rebaseline_requires_change_control: true
+  pv_when_no_baseline: Uniform spread across planned duration (flag approximation)
+measurement:
+  percent_complete_preference: Physical % Complete; else schedule EV method (label)
+  ac_source_note: Prefer JCHR 'Actuals to Date' by Cost Code; roll up to WBS/Project
+formulas:
+  SV: EV - PV
+  SPI: EV / PV
+  CV: EV - AC
+  CPI: EV / AC
+  EAC_A: BAC / CPI
+  EAC_B: AC + (BAC - EV)
+  EAC_C: AC + (BAC - EV) / (CPI * SPI)
+  FTC: (EAC - AC) * risk_ratio_fl
+  ETC: EAC - AC
+  VAC: BAC - EAC
+  TCPI: (BAC - EV) / (EAC - AC)
+eac_selection_rules:
+- condition: '|CPI-1| <= 0.05 and |SPI-1| <= 0.05'
+  use: EAC_B
+- condition: CPI < 0.95 and SPI < 0.95
+  use: EAC_C
+- condition: SPI >= 0.98 and CPI < 0.98
+  use: EAC_A
+- note: Always display all three EAC methods and label the selected one with rationale
+risk_ratio_fl:
+  default: 1.0
+  bounds:
+  - 0.9
+  - 1.25
+  factors:
+  - Florida construction cost trend
+  - Labor market tightness
+  - Hurricane season severity
+  - Commodity price volatility (diesel/steel/concrete)
+  - Lead times (HVAC/electrical gear)
+  scoring: Each factor scored −2..+2 (Neg/Low/Neutral/High/Severe)
+  aggregation: risk_ratio_fl = 1 + 0.02 * sum(scores); clamp to bounds
+  reporting: Show factor scores and brief justification monthly
+tolerances:
+  reconciliation_exception:
+    percent: 0.01
+    dollars: 5000
+  performance_bands:
+    green:
+      CPI_min: 0.98
+      SPI_min: 0.98
+    yellow:
+      lower: 0.92
+      upper: 0.98
+    red:
+      max: 0.92
+reporting:
+  cadence: Monthly (5th business day for prior month)
+  deliverables:
+  - 1–2 page Summary (totals, top variances, selected EAC method, risk_ratio_fl with
+    rationale)
+  - Variance by Cost Code table; EVA tables (Project/WBS/Cost Code)
+  - S-curve (PV/EV/AC); optional variance burndown
+  - 'Audit Trail: source references (tabs/cells/pages), mapping exceptions, assumptions'
+qa_checks:
+- Sum of cost codes equals report totals (each source)
+- Forecast EAC vs EVA-derived EAC differences quantified and explained
+- PV <= BAC and EV <= BAC
+- AC (JCHR) >= XER actuals where both exist
+- No EAC < AC
+- TCPI reasonableness; extreme values called out with recovery plan
+change_control:
+  baseline_changes_require_approval: true
+  post_change_actions:
+  - Re-run EVM
+  - Annotate deltas

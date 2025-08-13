@@ -1,0 +1,66 @@
+{
+  "project_id": null,
+  "period": null,
+  "run_started_at": "2025-08-12T20:21:21Z",
+  "run_finished_at": "2025-08-12T20:21:21Z",
+  "version": "0.1.0",
+  "inputs_discovered": {
+    "forecast": [
+      "/Users/bobbyfetting/Projects/hb-packager/_s/forecast.csv"
+    ],
+    "budget_pdf": [],
+    "jchr_pdf": [],
+    "xer": [],
+    "others": []
+  },
+  "knowledge_loaded": [
+    "/Users/bobbyfetting/Projects/hb-packager/_k/data_dictionary_synonyms.json",
+    "/Users/bobbyfetting/Projects/hb-packager/_k/known_problem_patterns.yaml",
+    "/Users/bobbyfetting/Projects/hb-packager/_k/exception_thresholds_rules.yaml",
+    "/Users/bobbyfetting/Projects/hb-packager/_k/hb_evm_policy.yaml",
+    "/Users/bobbyfetting/Projects/hb-packager/_k/risk_ratio_guidance.yaml"
+  ],
+  "warnings": [],
+  "files_seen": {
+    "forecast": [
+      "/Users/bobbyfetting/Projects/hb-packager/_s/forecast.csv"
+    ],
+    "budget_pdf": [],
+    "jchr_pdf": [],
+    "xer": [],
+    "others": []
+  },
+  "header_maps": {
+    "forecast.csv": {
+      "Cost Code": {
+        "canonical": "Cost_Code",
+        "score": 0,
+        "source": "raw"
+      },
+      "Description": {
+        "canonical": "Description",
+        "score": 0,
+        "source": "raw"
+      },
+      "Original Budget": {
+        "canonical": "Original_Budget",
+        "score": 0,
+        "source": "raw"
+      }
+    }
+  },
+  "coverage": {
+    "forecasts": {
+      "forecast.csv": {
+        "rows_with_code": 2,
+        "total_rows": 2,
+        "percent": 100.0
+      }
+    },
+    "crosswalk": {
+      "forecast": 100.0,
+      "budget": 0.0,
+      "jchr": 0.0
+    }
+  }
+}

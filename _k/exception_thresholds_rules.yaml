@@ -1,0 +1,2 @@
+exception_thresholds_rules:
+  variance_pct: 0.15

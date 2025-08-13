@@ -1,0 +1,8 @@
+{
+  "synonyms": {
+    "forecast": {
+      "Cost Code": "cost_code",
+      "Forecast": "amount"
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "budget": {
+    "budget_code": [
+      "Budget Code",
+      "Code",
+      "Cost Code",
+      "Budget Line"
+    ],
+    "description": [
+      "Description",
+      "Budget Description",
+      "Line Description"
+    ],
+    "original_budget_amount": [
+      "Original Budget Amount",
+      "Original Budget",
+      "Orig Budget",
+      "OB"
+    ],
+    "budget_modifications": [
+      "Budget Modifications",
+      "Budget Adjustments",
+      "Transfers",
+      "Reallocations"
+    ],
+    "approved_cos": [
+      "Approved COs",
+      "Approved Change Orders",
+      "Approved Budget Changes",
+      "Approved CO"
+    ],
+    "revised_budget": [
+      "Revised Budget",
+      "Current Budget",
+      "Revised"
+    ],
+    "pending_budget_changes": [
+      "Pending Budget Changes",
+      "Pending Budget COs",
+      "Unapproved Budget Changes",
+      "Pending Budget"
+    ],
+    "projected_budget": [
+      "Projected Budget",
+      "Anticipated Budget"
+    ],
+    "committed_costs": [
+      "Committed Costs",
+      "Committed",
+      "Commitments",
+      "PO/Subcontract Committed"
+    ],
+    "commitment_invoiced": [
+      "Commitment Invoiced",
+      "Invoiced (Commitments)",
+      "Committed Invoiced",
+      "Subcontract Invoiced"
+    ],
+    "erp_direct_costs": [
+      "ERP Direct Costs",
+      "Direct Costs",
+      "Direct Cost (Non-Commitment)",
+      "Non-Commit Direct Costs"
+    ],
+    "erp_job_to_date_costs": [
+      "ERP Job to Date Costs",
+      "ERP JTD Costs",
+      "Job to Date",
+      "JTD",
+      "Cost to Date (ERP)"
+    ],
+    "pending_cost_changes": [
+      "Pending Cost Changes",
+      "Pending Costs",
+      "Pending CEs",
+      "Pending Change Events"
+    ],
+    "projected_costs": [
+      "Projected Costs",
+      "Anticipated Costs",
+      "Projected Total Cost"
+    ],
+    "estimated_cost_at_completion": [
+      "Estimated Cost at Completion",
+      "EAC (Cost)",
+      "EAC",
+      "Cost EAC",
+      "Estimate at Completion"
+    ],
+    "forecast_to_complete": [
+      "Forecast To Complete",
+      "FTC",
+      "Remaining Forecast",
+      "ETC (Cost)",
+      "Estimate to Complete"
+    ],
+    "projected_over_under": [
+      "Projected over Under",
+      "Projected Over/(Under)",
+      "Over/Under",
+      "Variance (EAC vs Budget)",
+      "EAC Variance"
+    ]
+  },
+  "jchr": {
+    "division_or_code": [
+      "Division",
+      "Cost Code",
+      "Code",
+      "WBS",
+      "Cost Code Header"
+    ],
+    "category": [
+      "Material",
+      "Labor",
+      "Lab Burden",
+      "Subcontracts",
+      "Total",
+      "Category",
+      "Type"
+    ],
+    "man_hours": [
+      "Man hours",
+      "MH",
+      "Hours"
+    ],
+    "variance": [
+      "Variance",
+      "Var",
+      "Over/Under",
+      "Delta"
+    ],
+    "difference": [
+      "Difference",
+      "Diff"
+    ],
+    "budget": [
+      "Budget",
+      "Original Budget",
+      "Revised Budget",
+      "Budget Amount"
+    ],
+    "cost_to_date": [
+      "Cost to Date",
+      "JTD Cost",
+      "Job to Date",
+      "Cumulative Cost",
+      "Actual Cost to Date",
+      "AC (to date)"
+    ],
+    "current_cost": [
+      "Current Cost",
+      "This Period",
+      "Current Period",
+      "Current"
+    ],
+    "previous_cost": [
+      "Previous Cost",
+      "Prior Period",
+      "Through Previous"
+    ],
+    "percent_of_budget": [
+      "% (implicit in line, e.g., '59.52%')",
+      "Percent of Budget",
+      "% of Budget",
+      "%",
+      "% Used",
+      "Percent Used"
+    ],
+    "transaction_detail_columns": [
+      "SRC",
+      "Vendor",
+      "Cat",
+      "Date",
+      "Order",
+      "Invoice",
+      "Check",
+      "Vendor/Description",
+      "Charge",
+      "Units",
+      "Rate",
+      "Source",
+      "Supplier",
+      "Category",
+      "PO",
+      "Bill",
+      "Payment",
+      "Description",
+      "Amount",
+      "Qty",
+      "Unit Price"
+    ]
+  }
+}

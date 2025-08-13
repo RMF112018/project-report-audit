@@ -1,0 +1,4 @@
+header_synonyms:
+  Cost Code: cost_code
+  Description: description
+  Forecast: amount

@@ -1,0 +1,3 @@
+project_id,project_name,contract_value,currency,location_state,timezone,start_date,finish_date,baseline_name,baseline_date,schedule_system,schedule_file,data_date_source,data_date,work_calendar_name,workdays_per_week,cost_code_pattern,ev_percent_complete_method,risk_ratio_fl,jchr_report_date,budget_report_date,forecast_period,procore_project_id,erp_system,notes
+SAMPLE-001,Example Project – Tropical World Nursery,27500000,USD,FL,America/New_York,2024-11-01,2026-07-31,BLD-01 Approved Baseline,2024-11-01,Primavera P6,TWNU06.xer,XER,,Standard 5-Day,5,\d{2}-\d{2}-\d{3},Physical,1.00,2025-07-31,2025-07-31,2025-07,P-123456,Sage 300 CRE,Sample row; replace with real values.
+,,,,,,,,,,,,,,,,,,,,,,,,

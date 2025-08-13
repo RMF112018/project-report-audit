@@ -1,0 +1,43 @@
+{
+  "project_id": null,
+  "period": null,
+  "run_started_at": "2025-08-12T20:35:06Z",
+  "run_finished_at": "2025-08-12T20:35:06Z",
+  "version": "0.1.0",
+  "inputs_discovered": {
+    "forecast": [],
+    "budget_pdf": [],
+    "jchr_pdf": [],
+    "xer": [],
+    "others": []
+  },
+  "knowledge_loaded": [
+    "/Users/bobbyfetting/Projects/hb-packager/knowledge/data_dictionary_synonyms.json",
+    "/Users/bobbyfetting/Projects/hb-packager/knowledge/data_dictionary_synonyms_updated.json",
+    "/Users/bobbyfetting/Projects/hb-packager/knowledge/known_problem_patterns.json",
+    "/Users/bobbyfetting/Projects/hb-packager/knowledge/known_problem_patterns.yaml",
+    "/Users/bobbyfetting/Projects/hb-packager/knowledge/exception_thresholds_rules.json",
+    "/Users/bobbyfetting/Projects/hb-packager/knowledge/exception_thresholds_rules.yaml",
+    "/Users/bobbyfetting/Projects/hb-packager/knowledge/hb_evm_policy.yaml",
+    "/Users/bobbyfetting/Projects/hb-packager/knowledge/risk_ratio_guidance.json",
+    "/Users/bobbyfetting/Projects/hb-packager/knowledge/cost-code-dictionary.csv",
+    "/Users/bobbyfetting/Projects/hb-packager/knowledge/csi-code-dictionary.csv"
+  ],
+  "warnings": [],
+  "files_seen": {
+    "forecast": [],
+    "budget_pdf": [],
+    "jchr_pdf": [],
+    "xer": [],
+    "others": []
+  },
+  "header_maps": {},
+  "coverage": {
+    "forecasts": {},
+    "crosswalk": {
+      "forecast": 0.0,
+      "budget": 0.0,
+      "jchr": 0.0
+    }
+  }
+}

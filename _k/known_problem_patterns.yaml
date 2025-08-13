@@ -1,0 +1,7 @@
+patterns:
+  regexes:
+    bad_code: ^XX-XX-XXX$
+  normalizations:
+    - strip_whitespace
+  heuristics:
+    - drop_empty_rows

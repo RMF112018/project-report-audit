@@ -1,0 +1,19 @@
+{
+  "project_id": "ABC",
+  "period": "2025-07",
+  "run_started_at": "2025-08-12T19:42:50Z",
+  "run_finished_at": "2025-08-12T19:42:50Z",
+  "version": "0.1.0",
+  "inputs_discovered": {
+    "forecast": [
+      "/Users/bobbyfetting/Projects/hb-packager/_tmp/in/project_forecast.csv"
+    ],
+    "budget_pdf": [],
+    "jchr_pdf": [],
+    "others": []
+  },
+  "knowledge_loaded": [
+    "/Users/bobbyfetting/Projects/hb-packager/_tmp/knowledge/headers.yaml"
+  ],
+  "warnings": []
+}

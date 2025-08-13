@@ -1,0 +1,17 @@
+{
+  "risk_ratio_fl": {
+    "default": 1.0,
+    "bounds": [
+      0.9,
+      1.25
+    ],
+    "factors": [
+      "Regional construction cost index trend (Florida)",
+      "Labor market tightness (openings-to-unemployment ratio)",
+      "Hurricane season severity indicators",
+      "Commodity price volatility (diesel, steel, concrete)",
+      "Lead times (HVAC/electrical gear)"
+    ],
+    "aggregation_hint": "Start from 1.00; adjust \u00b1 up to 25 bps per major factor; justify adjustments in the report."
+  }
+}

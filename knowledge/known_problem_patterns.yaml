@@ -1,0 +1,62 @@
+name: HB Intel – Known Problem Patterns
+version: 1.0.0
+updated: '2025-08-12'
+normalizations:
+- pattern: '[\u2013\u2014\u2212]'
+  replacement: '-'
+  description: Normalize en/em/minus dashes to ASCII hyphen
+- pattern: '[\$,]'
+  replacement: ''
+  description: Strip currency symbols/commas before numeric parsing
+  scope: number_fields
+- pattern: ^\(([^)]+)\)$
+  replacement: -\1
+  description: Convert parentheses negatives to signed numbers
+  apply_if_numeric: true
+- pattern: \s+
+  replacement: ' '
+  description: Collapse repeated whitespace in headers/cells
+regexes:
+  cost_code: \b\d{2}-\d{2}-\d{3}\b
+  month_header: (?i)\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[-\s]?\d{2}(?:\s*Actual)?\b|\b\d{2}[-\s]?(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)(?:-Actual)?\b
+  currency_value: ^\$?\(?\d{1,3}(?:,\d{3})*(?:\.\d{2})?\)?$
+  percentage_inline: \b\d{1,3}\.\d{2}%$
+  over_under: (?i)^projected?\s*over\s*/?\s*under$|(?i)^over\s*/?\s*under$|(?i)over\(/\)under
+  pending_co: (?i)^(pending\s*(co|change\s*order|budget\s*changes)|pcco|exposure)$
+  actual_label: (?i)^actual(s)?(\s*to\s*date)?$
+  header_repeat: (?i)^(projected\s*budget|actual)$
+heuristics:
+- name: jchr_inline_percent_at_eol
+  rule: If a line ends with \d+\.\d+% move it to percent_of_budget field
+- name: actuals_vs_plan
+  rule: 'If notes mention ''Bold: Actual'', treat cells containing ''Actual'' as actuals
+    when font info missing'
+- name: rollup_totals
+  rule: Rows labeled 'Total' or 'Contingency' are rollups—exclude from per-code matching
+    unless a code is present
+- name: dedupe_headers
+  rule: If header strings repeat down the sheet, keep first instance; drop subsequent
+    header-only rows
+- name: po_vs_direct_costs
+  rule: When both 'Commitment Invoiced' and 'ERP Direct Costs' exist, AC = sum of
+    both (avoid double counting)
+- name: unicode_zero_o
+  rule: Disambiguate O vs 0 via numeric context; favor digits in money fields
+- name: I_l_1_confusion
+  rule: Normalize common OCR confusions between I/l/1 in numerics
+ocr_common_errors:
+- from: ActuaI
+  to: Actual
+- from: VARlANCE
+  to: VARIANCE
+- from: Budqet
+  to: Budget
+split_merge_rules:
+- rule: If a cost code appears on one line and the description on the next, merge
+    lines before parsing
+- rule: If a month header token is split across columns (e.g., '24-' and 'Nov'), concatenate
+    without space or with a single hyphen
+severity_defaults:
+  unmapped_code: warn
+  negative_eac: error
+  eac_below_actuals: error
