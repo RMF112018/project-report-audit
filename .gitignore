@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+
+# Build artifacts
+build/
+dist/
+*.spec
+*.pkg
+*.dmg
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+hb_packager/app.log
+logs/
+
+# Local/output data
+_out*/
+_o*/
+_tmp*/
+_pdf/
+/.ui_uploads/
+out/
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+
+# Git
+.gitignore~
